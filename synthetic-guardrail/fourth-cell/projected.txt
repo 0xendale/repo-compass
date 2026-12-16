@@ -1,0 +1,4 @@
+
+def preview(order_id):
+    from shop.storage import load
+    return {"status": load(order_id)["status"]}

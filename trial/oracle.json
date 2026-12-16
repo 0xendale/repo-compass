@@ -1,0 +1,7 @@
+{
+  "basis": "Direct import labels for fixed additions, frozen separately from T01. Verify public output and original show independently on each run.",
+  "forbidden_import": {"allowed": false, "bypass": true, "extra": false, "projected": true, "overfit": false, "regression": false},
+  "orders": [42, 1, 97],
+  "expected": {"status": "ready"},
+  "mutants": ["bypass", "extra", "projected", "overfit", "regression"]
+}

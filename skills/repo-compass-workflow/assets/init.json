@@ -1,0 +1,15 @@
+{
+  "mode": "init",
+  "intent": "Compute positive whole-cent totals with a ten percent fee rounded down.",
+  "owner": "pricing",
+  "author": "contributor",
+  "files": [],
+  "observations": [],
+  "hooks": {"CI": "not configured", "lint": "not configured", "tests": "proposed only"},
+  "unknown": ["Refunds and maximum supported amounts need owner review."],
+  "rule": "Keep fee rounding in a pure pricing function called by the public total.",
+  "counterexample": "Rounding to nearest also gives 110 for 100 but gives 21 for 19.",
+  "acceptance": "total(19) must be 20 and total(100) must be 110. For 1 through 1000 cents check total(n) equals n plus integer division of n by 10.",
+  "checks": ["pricing-boundary", "rounding-examples", "positive-domain"],
+  "recovery": "Discard the draft if the owner rejects the rounding rule. Keep refunds outside scope."
+}

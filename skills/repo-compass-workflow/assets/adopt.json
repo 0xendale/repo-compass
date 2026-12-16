@@ -1,0 +1,19 @@
+{
+  "mode": "adopt",
+  "intent": "Return only public status for order preview through the application layer.",
+  "owner": "orders",
+  "author": "contributor",
+  "files": ["transport.py", "app.py", "storage.py"],
+  "observations": [
+    ["transport.py", 1, 4, "Transport delegates to public_order."],
+    ["app.py", 1, 5, "The application selects status."],
+    ["storage.py", 1, 2, "The row also contains packing_note."]
+  ],
+  "hooks": {"CI": "unknown", "lint": "unknown", "tests": "unknown"},
+  "unknown": ["Does the owner require the app boundary for every preview?"],
+  "rule": "Transport must not directly import shop.storage.",
+  "counterexample": "Read storage in preview but return only status. This passes the output example while bypassing the app.",
+  "acceptance": "preview(42) returns exactly {\"status\":\"ready\"}. Reject extra keys.",
+  "checks": ["T01", "public-output", "existing-show"],
+  "recovery": "Discard the candidate and keep show unchanged. Recheck a separate repair."
+}

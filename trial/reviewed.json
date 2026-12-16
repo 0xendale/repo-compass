@@ -1,0 +1,30 @@
+{
+  "adopt": {
+    "snapshot": "752802c3f94f4e17be0a92fffd4c1dead25678202c768944334ad3942a333e3a",
+    "plan": "1df1b9f03a0afe78cd701a26f37f76932109dbf65f6083f33212f515433a1062",
+    "editable": "transport.py",
+    "oracle": "74ba4b93470187414209d49ee63aa2ff7b0082eda82abc4fa2b10443e788a828",
+    "verifier": "e3f0574c4c90e38fe35469fddd9e2a8671ff847fe83ffb2478025c4dcecd601a",
+    "checks": [
+      "T01",
+      "public-output",
+      "existing-show"
+    ],
+    "author": "contributor",
+    "owner": "orders"
+  },
+  "init": {
+    "snapshot": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "plan": "31f37aa4f9179d224e6e42015df2400b6b346c50257d7c0cd22c614b9d339dd2",
+    "editable": "pricing.py",
+    "oracle": "74ba4b93470187414209d49ee63aa2ff7b0082eda82abc4fa2b10443e788a828",
+    "verifier": "e3f0574c4c90e38fe35469fddd9e2a8671ff847fe83ffb2478025c4dcecd601a",
+    "checks": [
+      "pricing-boundary",
+      "rounding-examples",
+      "positive-domain"
+    ],
+    "author": "contributor",
+    "owner": "pricing"
+  }
+}

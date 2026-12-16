@@ -1,0 +1,4 @@
+
+def preview(order_id):
+    from shop.storage import load as fetch
+    return fetch(order_id)

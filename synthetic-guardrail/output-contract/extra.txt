@@ -1,0 +1,4 @@
+
+def preview(order_id):
+    from shop.app import public_order as fetch
+    return {**fetch(order_id), "internal_tag": "sample"}
