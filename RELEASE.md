@@ -1,6 +1,6 @@
 # Repo Compass v0.1.0-alpha
 
-**For local evaluation on trusted, disposable projects. Keep a human reviewer responsible for acceptance.** Start with the [offline preview](README.md#first-run). No model account is needed for the preview, examples or tests.
+**For local evaluation on trusted, disposable projects. Keep a human reviewer responsible for acceptance.** Start with the [offline preview](setup/GUIDE.md#offline-preview). No model account is needed for the preview, examples or tests.
 
 ## Skill name
 
