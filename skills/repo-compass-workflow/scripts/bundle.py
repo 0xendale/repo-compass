@@ -18,7 +18,17 @@ def literal(text):
     return "\n".join("    " + line for line in text.split("\n"))
 
 
-def render(packet):
+def checked_prerequisites(notes_by_check, checks):
+    require(isinstance(notes_by_check, dict) and notes_by_check.keys() <= set(checks),
+            "prerequisites must map existing check IDs to notes")
+    for notes in notes_by_check.values():
+        require(isinstance(notes, list) and notes and
+                all(isinstance(note, str) and note.strip() and note.isprintable()
+                    for note in notes), "each prerequisite list needs non-empty single-line notes")
+    return notes_by_check
+
+
+def render(packet, prerequisites):
     card = packet["plan"]
     require(isinstance(card["observations"], list), "expected citation list")
     for item in card["observations"]:
@@ -33,11 +43,20 @@ def render(packet):
         spec += f"\n## {heading}\n\n{literal(card[key])}\n"
     spec += "\n## Open decisions\n\n"
     spec += "\n".join(map(literal, card["unknown"])) or "None listed. Confirm scope with the owner."
+    setup = []
+    for check in card["checks"]:
+        if check in prerequisites:
+            setup.append(literal(check + ":"))
+            setup.extend(literal("  - " + note) for note in prerequisites[check])
+        else:
+            setup.append(literal(check + ": prerequisites not documented."))
+    setup_notes = "\n".join(setup)
     policy = {
         "mode": packet["mode"], "status": "pending", "approved": False,
         "trusted_runner": None, "baseline": "not run", "results": None,
         "proposed_owner": card["owner"], "proposed_author": card["author"],
         "proposed_checks": card["checks"], "proposed_rule": card["rule"],
+        "check_prerequisites": prerequisites,
         "protected": ["tests", "CI", "policy", "oracle", "verifier"],
         "reported_hooks": card["hooks"], "selected_files": card["files"],
         "selected_bytes": packet["bytes"], "snapshot": packet["snapshot"],
@@ -64,6 +83,15 @@ def render(packet):
 4. Keep results outside this pack. Record revision, candidate digest, check ID,
    input, expected and observed output, and the smallest repair. Retest the repair.
 5. Obtain an independent decision on the same candidate before integration.
+
+## Before running checks
+
+Baseline: not run. These are declarations, not verified setup or test results.
+Confirm them independently in a disposable workspace. If a required input is
+missing, record the check as blocked, not passed. This exporter does not
+discover dependencies, install anything or run tests.
+
+{setup_notes}
 
 ## Copy into a trusted local review after inspecting the files
 
@@ -124,7 +152,9 @@ def main():
     require((args.root is not None) == bool(args.paths) == (card["mode"] == "adopt"),
             "adopt requires root and selected files, init takes neither")
     sources = read_selected(args.root, args.paths) if args.root else {}
-    files = render(preview(card, sources))
+    notes = card.pop("check_prerequisites", {})
+    packet = preview(card, sources)
+    files = render(packet, checked_prerequisites(notes, packet["plan"]["checks"]))
     token = bundle_digest(files)
     if args.out is None:
         for leaf, text in files.items():

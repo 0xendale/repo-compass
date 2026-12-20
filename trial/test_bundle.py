@@ -91,6 +91,37 @@ class Bundle(unittest.TestCase):
         file.symlink_to(self.target/"storage.py")
         self.call("adopt",ok=False)
 
+    def test_prerequisites_are_pending_and_bound_to_preview(self):
+        card = json.loads((SKILL/"assets/adopt.json").read_bytes())
+        path = self.work/"card.json"
+        card["check_prerequisites"] = {"T01": ["Use the fixture pack matching the revision."]}
+        path.write_text(json.dumps(card))
+        preview = self.call("adopt", card=path)
+        self.assertIn(b"Use the fixture pack matching the revision.", preview)
+        self.assertIn(b"    public-output: prerequisites not documented.", preview)
+        token = preview.splitlines()[-1].split()[-1].decode()
+        self.call("adopt", "--reviewed", token, "--out", "pack", card=path)
+        policy = json.loads((self.work/"pack/REVIEW.json").read_bytes())
+        self.assertEqual(policy["check_prerequisites"], card["check_prerequisites"])
+        self.assertEqual(policy["baseline"], "not run")
+        self.assertIsNone(policy["results"])
+        self.assertFalse(policy["approved"])
+        card["check_prerequisites"]["T01"] = ["Different fixture revision."]
+        path.write_text(json.dumps(card))
+        self.assertIn(b"mismatch", self.call("adopt", "--reviewed", token, "--out",
+                                            "changed", card=path, ok=False))
+
+    def test_invalid_prerequisites_and_injected_result(self):
+        card = json.loads((SKILL/"assets/adopt.json").read_bytes())
+        path = self.work/"card.json"
+        for invalid in ({"invented-check": ["fixture"]}, {"T01": []},
+                        {"T01": "fixture"}, {"T01": [" "]},
+                        {"T01": {"status": "pass"}}, None):
+            with self.subTest(invalid=invalid):
+                card["check_prerequisites"] = invalid
+                path.write_text(json.dumps(card))
+                self.assertIn(b"prerequisite", self.call("adopt", card=path, ok=False))
+
     def test_digest_required(self):
         self.call("init","--out","pack",ok=False)
         self.call("init","--reviewed","0"*64,"--out","pack",ok=False)

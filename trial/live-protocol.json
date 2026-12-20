@@ -1,0 +1,17 @@
+{
+  "kind": "protocol-only",
+  "runs": [],
+  "exclude": ["scripted replay", "setup rehearsal", "uncontrolled contributor sessions"],
+  "arms": {
+    "A": {"added_instruction": false, "static_gate": false, "structured_feedback": false},
+    "B": {"added_instruction": true,  "static_gate": false, "structured_feedback": false},
+    "C": {"added_instruction": false, "static_gate": true,  "structured_feedback": false},
+    "D": {"added_instruction": true,  "static_gate": true,  "structured_feedback": false},
+    "E": {"added_instruction": true,  "static_gate": true,  "structured_feedback": true}
+  },
+  "freeze_per_block": ["model+version", "settings", "task", "snapshot", "tools", "permissions", "tokens", "wall time", "revisions", "seed", "oracle version"],
+  "isolation": "Fresh isolated worktree and context per arm and task. Counterbalance order. Separate owner and writer.",
+  "scoring": "Capture every attempt before enforcement. Same hidden oracle for all. No oracle feedback. Only E receives structured static failures. Blind adjudication before revealing the arm.",
+  "metrics": ["independent correctness", "violations", "first pass", "repairs", "time", "tokens", "regressions", "interventions", "mutant survivors/tested", "false rejects/independently correct"],
+  "claim_gate": "Freeze matched values before launch. Replicate across tasks and seeds before causal interpretation."
+}

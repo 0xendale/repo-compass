@@ -1,0 +1,26 @@
+{
+  "name": "repo-compass",
+  "version": "0.1.0-alpha",
+  "private": true,
+  "description": "Local Repo Compass skill installer and owner checks",
+  "license": "MIT",
+  "bin": {
+    "repo-compass": "cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "cli.mjs",
+    "compass_cli.py",
+    "test_cli.py",
+    "skills",
+    "setup",
+    "trial",
+    "synthetic-guardrail",
+    "fixtures",
+    "GLOSSARY.md",
+    "RELEASE.md",
+    "INSTALL.md"
+  ]
+}

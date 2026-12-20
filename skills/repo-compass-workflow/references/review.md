@@ -8,7 +8,12 @@
 
 ## Optional reviewer helper
 
-The reviewer supplies the stationary POSIX root and each already-screened path separately. The card cannot select extra paths. Use only known, non-sensitive files. The helper does not detect secrets or verify Git membership. It hashes selected contents and checks citation bounds. A human checks the meaning of the claims. The preview is always pending.
+The reviewer supplies the stationary POSIX root and each already-screened path separately. The card cannot select extra paths. Use only known, non-sensitive files. The helper does not detect secrets or verify Git membership. It hashes selected contents and checks citation bounds. A human checks the meaning of the claims. The preview is always pending. Optional `check_prerequisites` maps existing
+check IDs to lists of single-line setup notes. Record only what is known;
+omission means setup is not documented. The export binds these notes to the
+preview, but does not verify availability, execute them or declare a check
+passed. Record blocked setup or actual results separately through the trusted
+reviewer.
 
 The Python functions policy and decide expect a trusted caller. Bind the complete reviewed scope, outside checks and oracle to their digests. The candidate map is one approved path to full proposed content. A trusted reviewer must compute the entire diff independently. Supply a separate approval containing approved, reviewer and policy digest. A check receipt includes binding = digest([base, candidate]), policy = digest(base), oracle digest, exact results by check ID and independent verdict. No identity verification, signatures or sandbox are provided. If provenance cannot be verified, report blocked.
 

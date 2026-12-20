@@ -1,8 +1,49 @@
-# Repo Compass
+# Repo Compass · v0.1.0-alpha
 
-Start with one behavior in an existing project or preview a new one. The active [Repo Compass workflow](skills/repo-compass-workflow/SKILL.md) separates what the source says, what the owner wants and what was actually checked. Examples run on synthetic source; no provider or model credentials are required.
+Review a proposed repository setup, run a bounded check and keep the evidence for a human decision.
 
-## Start here · no installation
+> **Alpha for trusted local experiments.** A passing check can miss incorrect behavior. The studies do not establish better code, fewer repairs, reduced oversight or subscription savings. Read the [evidence, limitations and platform requirements](RELEASE.md) before using a real repository.
+
+## Install one skill
+
+Use [installation and removal instructions](INSTALL.md) for personal or project scope. From a trusted extracted release, preview both destinations, then install if they look right.
+
+```sh
+node cli.mjs install --host both --dry-run
+node cli.mjs install --host both
+```
+
+Open a new session. Type `/repo-compass` in Claude Code or `$repo-compass` in Codex CLI. Try `audit`, `adopt`, `init`, `check`, `doctor` or `hook`. No hooks are installed. The installer needs Node and Python. For terminal checks across sessions, follow the [local CLI setup](INSTALL.md#choose-the-cli).
+
+## First run
+
+Extract the archive to a writable folder under your home. From the extracted root, use Python 3.11+ to preview a synthetic shop. This reads three sample files, needs no account and makes no project edits.
+
+```sh
+skill=skills/repo-compass-workflow
+python3 -I -B -S "$skill/scripts/review.py" synthetic-guardrail/shop transport.py app.py storage.py < "$skill/assets/adopt.json"
+```
+
+Look for a JSON preview with a snapshot, citations and a baseline of `not run`. A declaration is not a test result. For two disposable worked examples, run `python3 -I -B -S setup/test_setup.py -v` and look for `OK`.
+
+## Choose a workflow
+
+**Personal workspace** — [Set up a local .compass workspace](setup/WORKSPACE.md) in a clean clone, preserve shared rules, preview checks and gate the uncommitted diff.
+
+Start with the [Repo Compass Setup skill](skills/repo-compass-setup/SKILL.md). Adopt an existing repo or start from an empty copy. Review the full setup diff, delegate one bounded task and independently recheck the actual candidate. **[Run the complete owner workflow](setup/README.md)** · [Evidence and L0–L8 review](setup/REVIEW.md).
+
+```text
+Follow repo-compass-setup. Mode: [adopt or init]. Owner: [role].
+Outcome: [observable behavior]. Exclude: [non-goals]. Scope: [approved files].
+Inspect before proposing changes. Cite existing controls and distinguish runs
+from declarations. Show the exact isolated setup diff, checks and rollback.
+Wait for the owner's scope and execution grant before applying. Hand off one
+task, verify the submitted tree independently and retain rejected receipts.
+```
+
+The included working example adopts the real Compass bundle component at a pinned revision or initializes a standalone prerequisite validator. No provider credentials or installation. The owner chooses the project's verification tools. A passing receipt is evidence for review, never a merge decision.
+
+## Optional read-only assessment and pending documents
 
 Open this checkout in a trusted local reader. Explicitly select **repo-compass-workflow** or attach its SKILL.md, [review contract](skills/repo-compass-workflow/references/review.md), [handoff](skills/repo-compass-workflow/assets/handoff.md) and the relevant card. Do not attach the reviewer trial directory as target evidence. Paste one prompt.
 
@@ -43,7 +84,12 @@ python3 -I -B -S "$pack" --card "$skill/assets/adopt.json" --root synthetic-guar
 python3 -I -B -S "$pack" --card "$skill/assets/init.json"
 ```
 
-For your own project, adapt a copy of the card. Screen each selected file yourself. Keep private data out of the card and output. Inspect **all three rendered files** and check the citations. Copy the final SHA-256 manually from that preview. The earlier JSON-only preview cannot authorize export.
+For your own project, adapt a copy of the card. Optionally add
+`"check_prerequisites": {"T01": ["Use the local fixture pack for the reviewed revision."]}`,
+keyed by the check IDs in your card. Name the runtime, local fixtures or setup
+conditions the reviewer must verify. Missing notes mean unknown setup, not
+that no setup is needed. Notes are not executed, and the exported baseline
+stays **not run**. Screen each selected file yourself. Keep private data out of the card and output. Inspect **all three rendered files** and check the citations. Copy the final SHA-256 manually from that preview. The earlier JSON-only preview cannot authorize export.
 
 ```sh
 # Replace only the digest for your chosen mode. Run just that line.
