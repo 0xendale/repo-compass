@@ -10,7 +10,7 @@ python3 -I -B -S trial/test_workflow.py -v
 python3 -I -B -S trial/run.py
 ```
 
-The last command emits one JSON document. Redirect stdout to a new file for a private replay. No real-results importer exists. Source digests substitute for the unborn Git revision. Runtime measurements vary. Decisions and submitted bytes are deterministic.
+The last command emits one JSON document. Redirect stdout to a new file for a private replay. No real-results importer exists. The historical replay uses source digests and emits a null commit. Runtime measurements vary. Decisions and submitted bytes are deterministic.
 
 ## What to inspect
 
@@ -47,6 +47,8 @@ The overfit draft passes the three ordinary shop checks at 42 but returns empty 
 This is a trusted local fixture, **not a sandbox**. The child gets fixed code and inputs. The parent independently scores returned values using [frozen expectations](oracle.json) and preclassified source labels. Those labels apply only to pinned additions. The parent receives no score from the candidate. Expectations are visible here and share an author with the exercises. Digests detect drift against trusted copies. An attacker able to replace the reviewer or invent receipts is outside this model.
 
 ## Project 1 · matched arms
+
+The [live protocol](live-protocol.json) specifies static enforcement only for C–E. The historical dry driver below bundles static and behavioral checks. Never treat those bundled gates or their scores as live treatments. No live arms have run.
 
 [Configuration](arms.json) fixes a common task, permissions, inputs and budget. The business task remains common. The prompt column denotes an additional written constraint.
 
