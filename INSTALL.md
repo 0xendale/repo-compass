@@ -1,6 +1,6 @@
 # Install Repo Compass · alpha
 
-Install one explicit skill named `compass`. No plugin marketplace, API key or background process is required. Use a trusted release outside the project you want to inspect. The CLI uses Node 20+ and Python 3.11+ on PATH. Full verification requires macOS with sandbox-exec, Git and Node 24. See [evidence and limits](RELEASE.md).
+Install one explicit skill named `repo-compass`. No plugin marketplace, API key or background process is required. Use a trusted release outside the project you want to inspect. The CLI uses Node 20+ and Python 3.11+ on PATH. Full verification requires macOS with sandbox-exec, Git and Node 24. See [evidence and limits](RELEASE.md).
 
 ## Choose the CLI
 
@@ -40,19 +40,19 @@ The default with an explicit host is personal. Project installation adds visible
 
 | Host | Personal destination | Project destination | Invoke in a fresh session |
 |---|---|---|---|
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/compass` | `.claude/skills/compass` | `/compass` |
-| [Codex CLI / IDE](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/compass` | `.agents/skills/compass` | `$compass` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/repo-compass` | `.claude/skills/repo-compass` | `/repo-compass` |
+| [Codex CLI / IDE](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/repo-compass` | `.agents/skills/repo-compass` | `$repo-compass` |
 
 The installer requests explicit invocation using Claude's `disable-model-invocation` and Codex's `allow_implicit_invocation` settings. Host support varies. Verify the skill appears in the host's skill list. In Codex CLI use `/skills`. The spelling of slash commands in third-party clients is unverified. For a session-only CLI, give the host the trusted absolute path to `cli.mjs` when it needs to run a command. Shell functions are not inherited by other sessions.
 
 ## Try it in chat
 
 ```text
-/compass audit How does the order preview choose its public fields?
-$compass adopt Round fractional fees down without changing public fields.
+/repo-compass audit How does the order preview choose its public fields?
+$repo-compass adopt Round fractional fees down without changing public fields.
 ```
 
-Use either prefix with the same modes. Plain `compass` with the host prefix shows the menu. `doctor` reports local prerequisites. `audit` is read-only. `adopt` previews an existing clone. `init` previews a greeting exercise on an empty first commit. `check` requires an authorized owner session. `hook` previews an optional Claude configuration. Chat instructions are guidance. Review the actual CLI receipt before making decisions.
+Use either prefix with the same modes. Plain `repo-compass` with the host prefix shows the menu. `doctor` reports local prerequisites. `audit` is read-only. `adopt` previews an existing clone. `init` previews a greeting exercise on an empty first commit. `check` requires an authorized owner session. `hook` previews an optional Claude configuration. Chat instructions are guidance. Review the actual CLI receipt before making decisions.
 
 ## Owner checks in a terminal
 
@@ -76,6 +76,17 @@ Use `repo-compass init` followed by `repo-compass apply --init --reviewed DIGEST
 No hooks are enabled at installation. Start with the manual gate. For a recurring Claude Code workflow, run `repo-compass hook --reviewed DIGEST` after apply. Inspect its JSON and merge only the relevant [PreToolUse](https://code.claude.com/docs/en/hooks) entry into the intended clone's local settings. Keep existing entries. Do not apply a clone-specific command globally. Review the absolute paths. Recreate the preview after moving or updating the CLI or changing the plan.
 
 This command can refuse covered edits before they occur. It can also block harmless shell commands. It does not cover every tool or replace the final check. No automatic SessionStart, Stop, Git commit or network triggers. [Codex hooks](https://developers.openai.com/codex/hooks) have a different patch payload. The Claude adapter does not handle Codex patches. Use the owner gate with Codex.
+
+## Migrate the previous alpha name
+
+If you installed the earlier `compass` skill, use the new CLI with the original host and scope. For example, for a personal Codex installation run:
+
+```sh
+repo-compass update --from-compass --host codex --dry-run
+repo-compass update --from-compass --host codex
+```
+
+Migration moves only an unchanged installer-managed skill and refuses an occupied destination. A normal install leaves unrelated skills named `compass` alone. There is no short alias. Restart the host and update saved prompts. The CLI command and the project's `.compass/` workspace keep their names.
 
 ## Update or remove
 

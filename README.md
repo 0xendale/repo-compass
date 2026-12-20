@@ -13,7 +13,7 @@ node cli.mjs install --host both --dry-run
 node cli.mjs install --host both
 ```
 
-Open a new session. Type `/compass` in Claude Code or `$compass` in Codex CLI. Try `audit`, `adopt`, `init`, `check`, `doctor` or `hook`. No hooks are installed. The installer needs Node and Python. For terminal checks across sessions, follow the [local CLI setup](INSTALL.md#choose-the-cli).
+Open a new session. Type `/repo-compass` in Claude Code or `$repo-compass` in Codex CLI. Try `audit`, `adopt`, `init`, `check`, `doctor` or `hook`. No hooks are installed. The installer needs Node and Python. For terminal checks across sessions, follow the [local CLI setup](INSTALL.md#choose-the-cli).
 
 ## First run
 

@@ -2,6 +2,10 @@
 
 **For local evaluation on trusted, disposable projects. Keep a human reviewer responsible for acceptance.** Start with the [offline preview](README.md#first-run). No model account is needed for the preview, examples or tests.
 
+## Skill name
+
+Use `/repo-compass` in Claude Code or `$repo-compass` in Codex CLI. Earlier alpha users can [migrate the managed skill](INSTALL.md#migrate-the-previous-alpha-name). The CLI stays `repo-compass`. Existing project workspaces and hooks are unchanged.
+
 ## What ships
 
 - [One explicitly invoked skill](INSTALL.md) for Codex and Claude Code, with local installation, update, removal and dry-run modes. No automatic hooks. Codex CLI 0.179.0 listed the installed skill for both user and repository scope in an offline check. Claude Code discovery and interactive invocation in both hosts remain unverified. The optional Claude hook is a manual preview. Codex users should run the owner gate.

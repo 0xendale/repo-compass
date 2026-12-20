@@ -17,8 +17,8 @@ class Install(unittest.TestCase):
         self.home = Path(tmp.name)
         self.project = self.home / "sample project"
         self.project.mkdir()
-        self.codex = self.home / ".agents/skills/compass"
-        self.claude = self.home / ".claude/skills/compass"
+        self.codex = self.home / ".agents/skills/repo-compass"
+        self.claude = self.home / ".claude/skills/repo-compass"
         self.env = dict(PATH=os.environ["PATH"], HOME=str(self.home), GIT_CONFIG_NOSYSTEM="1")
 
     def call(self, *args, ok=True):
@@ -51,10 +51,10 @@ class Install(unittest.TestCase):
     def test_project_scope(self):
         opts = ["--host","claude","--project",str(self.project)]
         self.call("install", *opts)
-        self.assertTrue((self.project/".claude/skills/compass/SKILL.md").exists())
+        self.assertTrue((self.project/".claude/skills/repo-compass/SKILL.md").exists())
         self.assertFalse(self.claude.exists() or self.codex.exists())
         self.call("uninstall", *opts)
-        self.assertFalse((self.project/".claude/skills/compass").exists())
+        self.assertFalse((self.project/".claude/skills/repo-compass").exists())
 
     def test_preflight_conflicts(self):
         self.claude.mkdir(parents=True)
@@ -62,6 +62,27 @@ class Install(unittest.TestCase):
         self.call("install","--host","both",ok=False)
         self.assertFalse(self.codex.exists())
         self.assertEqual((self.claude/"SKILL.md").read_text(),"mine")
+
+    def test_explicit_migration(self):
+        self.call("install", "--host", "both")
+        for dest in (self.codex, self.claude):
+            dest.rename(dest.with_name("compass"))
+        self.call("update", "--from-compass", "--host", "both", "--dry-run")
+        self.assertFalse(self.codex.exists() or self.claude.exists())
+        self.call("update", "--from-compass", "--host", "both")
+        for dest in (self.codex, self.claude):
+            self.assertIn("name: repo-compass", (dest/"SKILL.md").read_text())
+            self.assertFalse(dest.with_name("compass").exists())
+
+    def test_old_name_is_preserved(self):
+        legacy = self.codex.with_name("compass")
+        legacy.mkdir(parents=True)
+        (legacy/"SKILL.md").write_text("unrelated")
+        self.call("update", "--from-compass", "--host", "codex", ok=False)
+        self.call("install", "--host", "codex")
+        self.call("update", "--from-compass", "--host", "codex", ok=False)
+        self.call("uninstall", "--host", "codex")
+        self.assertEqual((legacy/"SKILL.md").read_text(), "unrelated")
 
     def test_local_changes(self):
         self.call("install","--host","codex")

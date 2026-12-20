@@ -17,7 +17,7 @@ WORKSPACE = ROOT / "setup/workspace.py"
 
 
 def payload(host):
-    src = ROOT / "skills/compass"
+    src = ROOT / "skills/repo-compass"
     text = (src / "SKILL.md").read_text()
     files = {}
     if host == "claude":
@@ -62,7 +62,11 @@ def manage(action, args):
     parser.add_argument("--host", choices=[*HOSTS, "both"])
     parser.add_argument("--project", type=Path, help="Project root instead of your home")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--from-compass", action="store_true",
+                        help="Update an unmodified legacy compass skill to repo-compass")
     opt = parser.parse_args(args)
+    if opt.from_compass and action != "update":
+        parser.error("--from-compass requires update")
     if not opt.host:
         if not sys.stdin.isatty():
             parser.error("specify --host codex, claude or both")
@@ -81,20 +85,27 @@ def manage(action, args):
     root = root.resolve()
     plans = []
     for host in HOSTS if opt.host == "both" else [opt.host]:
-        dst = root / HOSTS[host] / "skills/compass"
-        old = inspect_install(dst, host)
+        dst = root / HOSTS[host] / "skills/repo-compass"
+        source = dst
+        if opt.from_compass:
+            if dst.exists() or dst.is_symlink():
+                raise ValueError(f"Migration destination already exists: {dst}")
+            source = dst.with_name("compass")
+        old = inspect_install(source, host)
         files = payload(host)
         meta = dict(host=host, version=VERSION, files=hashes(files))
         if action == "install" and old and old != meta:
             raise ValueError(f"Use update to replace the managed version at {dst}")
         if action == "update" and not old:
-            raise ValueError(f"Install first: {dst}")
-        if (action == "uninstall" and not old) or (action != "uninstall" and old == meta):
+            raise ValueError(f"No managed skill at {source}")
+        if (action == "uninstall" and not old) or (source == dst and action != "uninstall" and old == meta):
             print("Unchanged:", dst)
             continue
         files[MARKER] = (json.dumps(meta, sort_keys=True, indent=2)+"\n").encode()
-        plans.append((dst, files, old))
-    for dst, files, old in plans:
+        plans.append((source, dst, files, old))
+    for source, dst, files, old in plans:
+        if source != dst:
+            print("Migrating from", source)
         print("Preview" if opt.dry_run else "Applying", action, dst)
         if opt.dry_run:
             continue
@@ -107,13 +118,13 @@ def manage(action, args):
                     target.parent.mkdir(exist_ok=True, parents=True)
                     target.write_bytes(data)
             if old:
-                dst.rename(backup)
+                source.rename(backup)
             try:
                 if action != "uninstall":
                     stage.rename(dst)
             except BaseException:
                 if old:
-                    backup.rename(dst)
+                    backup.rename(source)
                 raise
     if plans and not opt.dry_run:
         print("Open a new session. Host settings and hooks were left unchanged.")
@@ -148,12 +159,13 @@ def main():
     if action in ("-h", "--help"):
         print("""Repo Compass · local alpha
   install | update | uninstall [--host codex|claude|both] [--project DIR] [--dry-run]
+  update --from-compass               Migrate a managed legacy skill
   doctor                              Show prerequisites without running project checks
   adopt | init                        Preview a plan in a clean clone
   apply [--init] --reviewed DIGEST    Apply the reviewed plan with identical options
   check --reviewed DIGEST --model ID  Run the approved checks with writers stopped
   hook --reviewed DIGEST              Print optional Claude Code configuration
-Use $compass audit or /compass audit in chat. Read RELEASE.md for limits.""")
+Use $repo-compass audit or /repo-compass audit in chat. Read RELEASE.md for limits.""")
         return
     if action not in ("adopt", "init", "apply", "check", "hook"):
         raise ValueError("Unknown command. Use repo-compass --help")

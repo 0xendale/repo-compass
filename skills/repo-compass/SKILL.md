@@ -1,5 +1,5 @@
 ---
-name: compass
+name: repo-compass
 description: Explicit Repo Compass requests to plan a repository setup, audit one behavior, diagnose local prerequisites, review a gate or preview an optional hook.
 ---
 
