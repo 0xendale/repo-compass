@@ -4,6 +4,8 @@
 
 ## What ships
 
+- [One explicitly invoked skill](INSTALL.md) for Codex and Claude Code, with local installation, update, removal and dry-run modes. No automatic hooks. Codex CLI 0.179.0 listed the installed skill for both user and repository scope in an offline check. Claude Code discovery and interactive invocation in both hosts remain unverified. The optional Claude hook is a manual preview. Codex users should run the owner gate.
+
 - A setup skill for existing repositories and new projects, plus a read-only assessment workflow.
 - Two runnable owner examples. Adopt uses eight bundled files checked against a SHA-256 digest. Init starts with an empty validator. Neither needs private Git history.
 - A personal workspace for ordinary clean clones. Review the plan, keep the approved digest separately, inspect the uncommitted changes and retain the receipt. Eligible failures in mode E allow one source-only correction.

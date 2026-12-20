@@ -4,6 +4,17 @@ Review a proposed repository setup, run a bounded check and keep the evidence fo
 
 > **Alpha for trusted local experiments.** A passing check can miss incorrect behavior. The studies do not establish better code, fewer repairs, reduced oversight or subscription savings. Read the [evidence, limitations and platform requirements](RELEASE.md) before using a real repository.
 
+## Install one skill
+
+Use [installation and removal instructions](INSTALL.md) for personal or project scope. From a trusted extracted release, preview both destinations, then install if they look right.
+
+```sh
+node cli.mjs install --host both --dry-run
+node cli.mjs install --host both
+```
+
+Open a new session. Type `/compass` in Claude Code or `$compass` in Codex CLI. Try `audit`, `adopt`, `init`, `check`, `doctor` or `hook`. No hooks are installed. The installer needs Node and Python. For terminal checks across sessions, follow the [local CLI setup](INSTALL.md#choose-the-cli).
+
 ## First run
 
 Extract the archive to a writable folder under your home. From the extracted root, use Python 3.11+ to preview a synthetic shop. This reads three sample files, needs no account and makes no project edits.
