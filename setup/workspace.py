@@ -373,9 +373,8 @@ def execute(argv, body):
                "npm_config_fund":"false","GOPROXY":"off","GOTOOLCHAIN":"local","CARGO_NET_OFFLINE":"true",
                "PYTHONDONTWRITEBYTECODE":"1"}
         try:
-            proc = subprocess.run(added.sandboxed(argv, hidden(body), tmp, tools=(argv[0], "node")),
-                                  env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                  stderr=subprocess.STDOUT, timeout=90)
+            proc = added.bounded(added.sandboxed(argv, hidden(body), tmp, tools=(argv[0], "node")), 90,
+                                 env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         except subprocess.TimeoutExpired:
             return "timeout", None, "timed out after 90 seconds"
     if proc.returncode == 71 and b"sandbox_apply" in proc.stdout:
