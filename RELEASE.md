@@ -1,6 +1,12 @@
-# Repo Compass v0.1.0-alpha
+# Repo Compass v0.1.1-alpha
 
 **For local evaluation on trusted, disposable projects. Keep a human reviewer responsible for acceptance.** Start with the [offline preview](setup/GUIDE.md#offline-preview). No model account is needed for the preview, examples or tests.
+
+## Changes since v0.1.0-alpha
+
+A candidate check that reaches its time limit now stops every process in its group. In v0.1.0-alpha, a test with an endless loop kept running after the check had failed and used about one CPU core. To find leftovers from that version, run `pgrep -fl 'scripts/added/case-'` with no check in progress. Review the list before you stop anything.
+
+Update the CLI, then preview and approve existing plans again. The verifier files changed, so earlier approvals no longer match.
 
 ## Skill name
 

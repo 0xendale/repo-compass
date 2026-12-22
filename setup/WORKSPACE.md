@@ -7,7 +7,7 @@ Use an ordinary, trusted, clean Git clone, including a new project with its firs
 From the **target clone root**, point to the reviewed script. This shell function is session-local.
 
 ```sh
-compass_script="/absolute/path/to/repo-compass-0.1.0-alpha/setup/workspace.py"
+compass_script="/absolute/path/to/repo-compass-0.1.1-alpha/setup/workspace.py"
 repo_compass_owner() { python3 -I -B -S "$compass_script" "$@"; }
 repo_compass_owner plan --intent "Round fractional fees down without changing public fields"
 ```
