@@ -2,14 +2,14 @@
 
 A skill for **Claude Code and Codex** that helps you trace how a repository works and review proposed changes. See which files support an answer, which tests ran, and what still needs a human decision.
 
-[Download the alpha](https://github.com/0xendale/repo-compass/releases/tag/v0.1.0-alpha) · [Install options](INSTALL.md) · [Evidence and limits](RELEASE.md)
+[Download the alpha](https://github.com/0xendale/repo-compass/releases/tag/v0.1.1-alpha) · [Install options](INSTALL.md) · [Evidence and limits](RELEASE.md)
 
 ## Install
 
-Download [repo-compass-0.1.0-alpha.tgz](https://github.com/0xendale/repo-compass/releases/download/v0.1.0-alpha/repo-compass-0.1.0-alpha.tgz). You need Node 20+, npm and Python 3.11+ on your PATH. Start in the download folder.
+Download [repo-compass-0.1.1-alpha.tgz](https://github.com/0xendale/repo-compass/releases/download/v0.1.1-alpha/repo-compass-0.1.1-alpha.tgz). You need Node 20+, npm and Python 3.11+ on your PATH. Start in the download folder.
 
 ```sh
-npm install --global --offline --ignore-scripts ./repo-compass-0.1.0-alpha.tgz
+npm install --global --offline --ignore-scripts ./repo-compass-0.1.1-alpha.tgz
 repo-compass install --host both
 ```
 

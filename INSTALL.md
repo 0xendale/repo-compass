@@ -15,14 +15,14 @@ repo-compass doctor
 **For a persistent command**, use the local npm artifact instead. If you have the source, run `npm pack --ignore-scripts` there first. Use a user-owned npm prefix on PATH. Do not use sudo. The package is private and has no registry release.
 
 ```sh
-npm install --global --offline --ignore-scripts ./repo-compass-0.1.0-alpha.tgz
+npm install --global --offline --ignore-scripts ./repo-compass-0.1.1-alpha.tgz
 repo-compass --version
 ```
 
 **For a one-time local installer**, use the tarball path explicitly. This example previews the destinations. Remove `--dry-run` to install. It does not put a permanent CLI on PATH. Do not use a cached npm execution path for a persistent hook.
 
 ```sh
-npx --offline --yes --package=./repo-compass-0.1.0-alpha.tgz repo-compass install --host both --dry-run
+npx --offline --yes --package=./repo-compass-0.1.1-alpha.tgz repo-compass install --host both --dry-run
 ```
 
 ## Pick hosts and scope
