@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
 
@@ -49,6 +50,17 @@ def confined_env(tmp):
     return {"PATH": os.environ["PATH"], "HOME": tmp, "TMPDIR": tmp, "npm_config_cache": tmp+"/npm"}
 
 
+def bounded(argv, timeout, **options):
+    """Run candidate code. Stop its whole process group on timeout: node --test keeps tests in children."""
+    with subprocess.Popen(argv, stdin=subprocess.DEVNULL, start_new_session=True, **options) as proc:
+        try:
+            out, err = proc.communicate(timeout=timeout)
+        except BaseException:
+            os.killpg(proc.pid, signal.SIGKILL)
+            raise
+    return subprocess.CompletedProcess(argv, proc.returncode, out, err)
+
+
 def files():
     for path in (ZONE.parent, ZONE):
         if path.is_symlink() or (path.exists() and not path.is_dir()):
@@ -70,8 +82,8 @@ def run(name, hidden, files=(), timeout=12, cwd=None):
     result = dict(path=name,argv=argv,exit=None,location=name+":1",cases=[])
     try:
         with tempfile.TemporaryDirectory(prefix="compass-check-") as tmp:
-            proc = subprocess.run(sandboxed(argv, hidden, tmp, files, cwd=cwd), env=confined_env(tmp), cwd=cwd,
-                                  stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+            proc = bounded(sandboxed(argv, hidden, tmp, files, cwd=cwd), timeout, env=confined_env(tmp), cwd=cwd,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         result.update(exit=proc.returncode,stderr=proc.stderr[-1500:].decode(errors="replace"))
         if not proc.stdout:
             raise ValueError(result["stderr"] or "missing test report")

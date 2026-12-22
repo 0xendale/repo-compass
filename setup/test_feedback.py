@@ -2,12 +2,15 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import added
 import test_workspace
 from lifecycle import digest
 
@@ -188,6 +191,20 @@ class Feedback(unittest.TestCase):
         self.assertTrue(self.slot().with_suffix(".spent").exists())
         (self.repo/"fee.cjs").write_text("module.exports=n=>Math.floor(n/10)\n")
         self.assertIn("spent",self.check(False,"--retry",token)["error"])
+
+    def test_timed_out_candidate_leaves_no_process(self):
+        # node --test runs each file in a child: killing only the runner left that child spinning for days.
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            case=Path(folder)/"case-spin.mjs"
+            case.write_text("import test from 'node:test'; test('spin',()=>{ for(;;){} });\n")
+            self.assertIn("timed out",added.run(str(case),[],timeout=3,cwd=folder)["error"])
+            left=[]
+            for _ in range(20):
+                left=subprocess.run(["/usr/bin/pgrep","-f",str(case)],capture_output=True,text=True).stdout.split()
+                if not left: break
+                time.sleep(0.1)
+            for pid in left: os.kill(int(pid),signal.SIGKILL)
+            self.assertEqual(left,[])
 
     def test_candidate_cannot_write_ledger_during_check(self):
         # Review of f1f06e1: owner checks loaded candidate code outside any sandbox.
